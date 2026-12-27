@@ -6,6 +6,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import FoodCard from '@/components/FoodCard';
 import api from '@/lib/api';
+import { useSettings } from '@/context/SettingsContext';
 import { Food } from '@/types';
 import {
   ArrowRight,
@@ -24,6 +25,7 @@ import {
 } from 'lucide-react';
 
 export default function HomePage() {
+  const { settings } = useSettings();
   const [popularFoods, setPopularFoods] = useState<Food[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -175,6 +177,27 @@ export default function HomePage() {
               padding: '0 clamp(16px, 4vw, 24px)',
             }}
           >
+            {/* Dynamic Status / Location Badge */}
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '7px 16px',
+                borderRadius: '9999px',
+                backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                border: '1px solid rgba(255, 255, 255, 0.2)',
+                color: '#FFFFFF',
+                fontSize: '12.5px',
+                fontWeight: '600',
+                marginBottom: '22px',
+                backdropFilter: 'blur(10px)',
+              }}
+            >
+              <Clock size={14} color="var(--accent)" />
+              <span>{settings.openingHours || 'Mon - Sun: 08:00 AM - 11:00 PM'}</span>
+            </div>
+
             {/* Main Headline with luxury serif typography */}
             <h1
               style={{
@@ -376,7 +399,7 @@ export default function HomePage() {
                   gap: '20px',
                 }}
               >
-                {popularFoods.map((food) => (
+                {popularFoods.slice(0, 4).map((food) => (
                   <FoodCard key={food._id} food={food} />
                 ))}
               </div>
@@ -492,7 +515,7 @@ export default function HomePage() {
                     backgroundColor: 'var(--bg-deep)',
                     borderRadius: '20px',
                     border: '1px solid var(--border)',
-                    boxShadow: '0 8px 30px rgba(0, 0, 0, 0.3)',
+                    boxShadow: 'var(--shadow-md)',
                     transition: 'transform 0.25s ease, border-color 0.25s ease',
                   }}
                 >
@@ -501,8 +524,8 @@ export default function HomePage() {
                       width: '52px',
                       height: '52px',
                       borderRadius: '14px',
-                      background: 'rgba(212, 165, 116, 0.12)',
-                      border: '1px solid rgba(212, 165, 116, 0.3)',
+                      background: 'var(--accent-muted)',
+                      border: '1px solid var(--accent-border)',
                       color: 'var(--accent)',
                       display: 'flex',
                       alignItems: 'center',
@@ -603,7 +626,7 @@ export default function HomePage() {
                     backgroundColor: 'var(--bg-surface)',
                     borderRadius: '20px',
                     border: '1px solid var(--border)',
-                    boxShadow: '0 8px 30px rgba(0, 0, 0, 0.3)',
+                    boxShadow: 'var(--shadow-md)',
                     overflow: 'hidden',
                   }}
                 >
@@ -614,7 +637,7 @@ export default function HomePage() {
                       right: '20px',
                       fontSize: '38px',
                       fontWeight: '900',
-                      color: 'rgba(212, 165, 116, 0.1)',
+                      color: 'var(--accent-muted)',
                       fontFamily: 'var(--font-heading)',
                       userSelect: 'none',
                     }}
@@ -627,8 +650,8 @@ export default function HomePage() {
                       width: '50px',
                       height: '50px',
                       borderRadius: '12px',
-                      backgroundColor: 'rgba(212, 165, 116, 0.12)',
-                      border: '1px solid rgba(212, 165, 116, 0.25)',
+                      backgroundColor: 'var(--accent-muted)',
+                      border: '1px solid var(--accent-border)',
                       color: 'var(--accent)',
                       display: 'flex',
                       alignItems: 'center',
@@ -790,10 +813,10 @@ export default function HomePage() {
               className="private-dining-card"
               style={{
                 backgroundColor: 'var(--bg-surface)',
-                border: '1px solid rgba(212, 165, 116, 0.25)',
+                border: '1px solid var(--accent-border)',
                 borderRadius: '24px',
                 padding: 'clamp(28px, 5vw, 54px) clamp(18px, 4vw, 44px)',
-                boxShadow: '0 16px 50px rgba(0, 0, 0, 0.4)',
+                boxShadow: 'var(--shadow-lg)',
               }}
             >
               <div className="private-dining-layout">
@@ -893,7 +916,7 @@ export default function HomePage() {
                       gap: '8px',
                       padding: '13px 24px',
                       borderRadius: '12px',
-                      backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                      backgroundColor: 'var(--bg-elevated)',
                       border: '1px solid var(--border)',
                       color: 'var(--text-primary)',
                       fontWeight: '600',
@@ -997,6 +1020,7 @@ export default function HomePage() {
           {/* Marquee track - overflows container intentionally */}
           <div style={{ overflow: 'hidden', width: '100%' }}>
             <div
+              className="marquee-track"
               style={{
                 display: 'flex',
                 gap: '20px',
@@ -1037,7 +1061,7 @@ export default function HomePage() {
                       display: 'flex',
                       flexDirection: 'column',
                       justifyContent: 'space-between',
-                      boxShadow: '0 8px 30px rgba(0, 0, 0, 0.3)',
+                      boxShadow: 'var(--shadow-md)',
                     }}
                   >
                     <div>
@@ -1097,6 +1121,104 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+        {/* ============================================
+            8. FINAL CALL-TO-ACTION BANNER
+            ============================================ */}
+        <section
+          style={{
+            padding: 'clamp(50px, 7vw, 76px) 0',
+            backgroundColor: 'var(--bg-surface)',
+            borderTop: '1px solid var(--border)',
+          }}
+        >
+          <div className="container">
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '24px',
+                padding: 'clamp(28px, 4vw, 44px)',
+                borderRadius: '20px',
+                backgroundColor: 'var(--bg-deep)',
+                border: '1px solid var(--border)',
+              }}
+            >
+              <div style={{ maxWidth: '580px' }}>
+                <span
+                  style={{
+                    fontSize: '12px',
+                    fontWeight: '700',
+                    color: 'var(--accent)',
+                    textTransform: 'uppercase',
+                    letterSpacing: '1.2px',
+                    display: 'block',
+                    marginBottom: '8px',
+                  }}
+                >
+                  Dine With Us Today
+                </span>
+                <h2
+                  style={{
+                    fontFamily: 'var(--font-heading)',
+                    fontSize: 'clamp(24px, 3.5vw, 32px)',
+                    fontWeight: '800',
+                    color: 'var(--text-primary)',
+                    marginBottom: '8px',
+                    lineHeight: 1.25,
+                  }}
+                >
+                  Ready to experience {settings.restaurantName || 'Barwaaqo Restaurant'}?
+                </h2>
+                <p style={{ fontSize: '14.5px', color: 'var(--text-secondary)', lineHeight: 1.65, margin: 0 }}>
+                  Order freshly prepared Somali cuisine for fast delivery or reserve your table for tonight.
+                </p>
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
+                <Link
+                  href="/menu"
+                  prefetch={true}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    padding: '13px 26px',
+                    borderRadius: '10px',
+                    backgroundColor: 'var(--accent)',
+                    color: '#FFFFFF',
+                    fontWeight: '700',
+                    fontSize: '14px',
+                    textDecoration: 'none',
+                  }}
+                >
+                  <span>Order Online</span>
+                  <ArrowRight size={16} />
+                </Link>
+                <Link
+                  href="/reservations"
+                  prefetch={true}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    padding: '13px 24px',
+                    borderRadius: '10px',
+                    backgroundColor: 'var(--bg-surface)',
+                    border: '1px solid var(--border)',
+                    color: 'var(--text-primary)',
+                    fontWeight: '600',
+                    fontSize: '14px',
+                    textDecoration: 'none',
+                  }}
+                >
+                  <CalendarCheck size={16} />
+                  <span>Book a Table</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
 
       <Footer />
@@ -1104,6 +1226,9 @@ export default function HomePage() {
         @keyframes marqueeScroll {
           from { transform: translateX(0); }
           to { transform: translateX(-50%); }
+        }
+        .marquee-track:hover {
+          animation-play-state: paused;
         }
         @media (max-width: 520px) {
           .hero-cta-primary, .hero-cta-secondary {

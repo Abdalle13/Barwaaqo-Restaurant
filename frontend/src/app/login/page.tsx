@@ -93,10 +93,10 @@ export default function LoginPage() {
               className="form-input"
               style={{
                 paddingLeft: '48px',
-                backgroundColor: 'var(--bg-deep)',
+                backgroundColor: 'var(--bg-base)',
                 border: '1px solid var(--border)',
                 color: 'var(--text-primary)',
-                borderRadius: '8px',
+                borderRadius: '10px',
                 height: '48px',
               }}
             />
@@ -136,10 +136,10 @@ export default function LoginPage() {
               style={{
                 paddingLeft: '48px',
                 paddingRight: '48px',
-                backgroundColor: 'var(--bg-deep)',
+                backgroundColor: 'var(--bg-base)',
                 border: '1px solid var(--border)',
                 color: 'var(--text-primary)',
-                borderRadius: '8px',
+                borderRadius: '10px',
                 height: '48px',
               }}
             />
@@ -172,13 +172,13 @@ export default function LoginPage() {
           disabled={isLoading}
           style={{
             width: '100%',
-            padding: '13px',
+            height: '48px',
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
             backgroundColor: 'var(--accent)',
-            color: 'var(--bg-deep)',
-            borderRadius: '8px',
+            color: '#FFFFFF',
+            borderRadius: '10px',
             border: 'none',
             fontWeight: '700',
             fontSize: '15px',

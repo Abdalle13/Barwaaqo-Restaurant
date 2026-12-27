@@ -52,9 +52,9 @@ export default function ContactPage() {
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--bg-deep)' }}>
       <Navbar />
 
-      <main style={{ flexGrow: 1, paddingTop: '80px' }}>
+      <main style={{ flexGrow: 1, padding: 'clamp(90px, 14vw, 120px) 0 60px' }}>
         {/* Header */}
-        <section style={{ padding: '60px 20px 30px 20px', textAlign: 'center' }}>
+        <section style={{ padding: '0 20px 36px 20px', textAlign: 'center' }}>
           <div className="container" style={{ maxWidth: '720px' }}>
             <h1
               style={{
