@@ -177,27 +177,6 @@ export default function HomePage() {
               padding: '0 clamp(16px, 4vw, 24px)',
             }}
           >
-            {/* Dynamic Status / Location Badge */}
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '7px 16px',
-                borderRadius: '9999px',
-                backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                border: '1px solid rgba(255, 255, 255, 0.2)',
-                color: '#FFFFFF',
-                fontSize: '12.5px',
-                fontWeight: '600',
-                marginBottom: '22px',
-                backdropFilter: 'blur(10px)',
-              }}
-            >
-              <Clock size={14} color="var(--accent)" />
-              <span>{settings.openingHours || 'Mon - Sun: 08:00 AM - 11:00 PM'}</span>
-            </div>
-
             {/* Main Headline with luxury serif typography */}
             <h1
               style={{
