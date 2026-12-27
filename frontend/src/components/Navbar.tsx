@@ -7,6 +7,7 @@ import { useTheme } from '@/context/ThemeContext';
 import { useAuth } from '@/context/AuthContext';
 import { useCart } from '@/context/CartContext';
 import { useSettings } from '@/context/SettingsContext';
+import BrandLogo from '@/components/BrandLogo';
 import {
   ShoppingBag,
   Sun,
@@ -100,32 +101,7 @@ export default function Navbar() {
               flexShrink: 0,
             }}
           >
-            <div
-              style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: '10px',
-                backgroundColor: 'var(--accent)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                boxShadow: '0 3px 12px var(--accent-glow)',
-                border: '1px solid rgba(255, 255, 255, 0.25)',
-                flexShrink: 0,
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: 'var(--font-brand)',
-                  fontSize: '22px',
-                  fontWeight: '800',
-                  color: '#FFFFFF',
-                  lineHeight: 1,
-                }}
-              >
-                B
-              </span>
-            </div>
+            <BrandLogo size={38} />
             <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
               <span
                 style={{

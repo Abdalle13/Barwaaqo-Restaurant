@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowLeft, CalendarCheck, ShieldCheck, Truck, UtensilsCrossed } from 'lucide-react';
 import { useSettings } from '@/context/SettingsContext';
+import BrandLogo from '@/components/BrandLogo';
 
 interface AuthSplitLayoutProps {
   title: string;
@@ -91,30 +92,7 @@ export default function AuthSplitLayout({ title, subtitle, children }: AuthSplit
               textDecoration: 'none',
             }}
           >
-            <div
-              style={{
-                width: '40px',
-                height: '40px',
-                borderRadius: '10px',
-                backgroundColor: 'var(--accent)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0,
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: 'var(--font-brand)',
-                  fontSize: '22px',
-                  fontWeight: '800',
-                  color: '#FFFFFF',
-                  lineHeight: 1,
-                }}
-              >
-                B
-              </span>
-            </div>
+            <BrandLogo size={40} />
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <span
                 style={{

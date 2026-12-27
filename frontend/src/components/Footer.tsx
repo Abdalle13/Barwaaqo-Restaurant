@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { MapPin, Phone, Mail, Clock, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { useSettings } from '@/context/SettingsContext';
+import BrandLogo from '@/components/BrandLogo';
 
 export default function Footer() {
   const { settings } = useSettings();
@@ -30,32 +31,7 @@ export default function Footer() {
           {/* Col 1: Brand Info */}
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
-              <div
-                style={{
-                  width: '38px',
-                  height: '38px',
-                  borderRadius: '10px',
-                  backgroundColor: 'var(--accent)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  boxShadow: '0 3px 12px var(--accent-glow)',
-                  border: '1px solid rgba(255, 255, 255, 0.25)',
-                  flexShrink: 0,
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: 'var(--font-brand)',
-                    fontSize: '22px',
-                    fontWeight: '800',
-                    color: '#FFFFFF',
-                    lineHeight: 1,
-                  }}
-                >
-                  B
-                </span>
-              </div>
+              <BrandLogo size={38} />
               <div style={{ display: 'flex', flexDirection: 'column' }}>
                 <span
                   style={{

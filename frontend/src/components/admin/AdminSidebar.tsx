@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
 import { useSettings } from '@/context/SettingsContext';
+import BrandLogo from '@/components/BrandLogo';
 import {
   LayoutDashboard,
   ShoppingBag,
@@ -138,31 +139,7 @@ export default function AdminSidebar({ onCloseMobile }: AdminSidebarProps) {
         {/* Brand Header */}
         <div style={{ padding: '0 8px 20px 8px', borderBottom: '1px solid var(--border)', marginBottom: '16px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div
-              style={{
-                width: '34px',
-                height: '34px',
-                borderRadius: '9px',
-                backgroundColor: 'var(--accent)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                boxShadow: '0 3px 10px var(--accent-glow)',
-                flexShrink: 0,
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: 'var(--font-brand)',
-                  fontSize: '19px',
-                  fontWeight: '800',
-                  color: '#FFFFFF',
-                  lineHeight: 1,
-                }}
-              >
-                B
-              </span>
-            </div>
+            <BrandLogo size={34} />
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <span
                 style={{
