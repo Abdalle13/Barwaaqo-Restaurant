@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowLeft, CalendarCheck, ShieldCheck, Truck, UtensilsCrossed } from 'lucide-react';
+import { ArrowLeft, CalendarCheck, Truck, UtensilsCrossed } from 'lucide-react';
 import { useSettings } from '@/context/SettingsContext';
 import BrandLogo from '@/components/BrandLogo';
 
@@ -16,7 +16,7 @@ const highlights = [
   {
     icon: UtensilsCrossed,
     title: 'Curated Menu & Ordering',
-    description: 'Explore authentic Somali & modern dishes with instant cart and checkout.',
+    description: 'Explore authentic Somali and modern dishes with instant cart and checkout.',
   },
   {
     icon: CalendarCheck,
@@ -44,7 +44,7 @@ export default function AuthSplitLayout({ title, subtitle, children }: AuthSplit
         color: 'var(--text-primary)',
       }}
     >
-      {/* Left Brand Showcase (Desktop 50%) */}
+      {/* Left Brand Showcase (Desktop 50%, fits 100vh with no scroll) */}
       <aside
         className="auth-split-left"
         style={{
@@ -53,7 +53,7 @@ export default function AuthSplitLayout({ title, subtitle, children }: AuthSplit
           backgroundColor: '#0D0B09',
           color: '#FFFFFF',
           borderRight: '1px solid var(--border)',
-          padding: '44px clamp(36px, 5vw, 64px)',
+          padding: '32px clamp(32px, 4vw, 56px)',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
@@ -120,46 +120,31 @@ export default function AuthSplitLayout({ title, subtitle, children }: AuthSplit
             </div>
           </Link>
 
-          <div style={{ marginTop: '56px', maxWidth: '460px' }}>
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                fontSize: '11.5px',
-                fontWeight: '700',
-                letterSpacing: '1.4px',
-                textTransform: 'uppercase',
-                color: 'var(--accent)',
-                marginBottom: '14px',
-              }}
-            >
-              <ShieldCheck size={14} /> Guest &amp; Staff Portal
-            </span>
+          <div style={{ marginTop: '36px', maxWidth: '460px' }}>
             <h1
               style={{
                 fontFamily: 'var(--font-brand)',
-                fontSize: 'clamp(32px, 3.2vw, 42px)',
+                fontSize: 'clamp(28px, 3vw, 38px)',
                 fontWeight: '700',
                 lineHeight: 1.16,
                 color: '#FFFFFF',
-                marginBottom: '14px',
+                marginBottom: '12px',
               }}
             >
               Authentic flavors, seamless dining.
             </h1>
             <p
               style={{
-                fontSize: '15px',
-                lineHeight: 1.65,
+                fontSize: '14.5px',
+                lineHeight: 1.6,
                 color: 'rgba(255, 255, 255, 0.74)',
-                marginBottom: '38px',
+                marginBottom: '26px',
               }}
             >
-              {settings.tagline || 'Modern Dining & Authentic Flavors'} — built for effortless ordering, reservations, and kitchen operations.
+              {settings.tagline || 'Modern Dining & Authentic Flavors'}. Built for effortless ordering, reservations, and kitchen operations.
             </p>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {highlights.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -168,8 +153,8 @@ export default function AuthSplitLayout({ title, subtitle, children }: AuthSplit
                     style={{
                       display: 'flex',
                       alignItems: 'flex-start',
-                      gap: '14px',
-                      padding: '14px 16px',
+                      gap: '12px',
+                      padding: '12px 14px',
                       borderRadius: '12px',
                       backgroundColor: 'rgba(255, 255, 255, 0.04)',
                       border: '1px solid rgba(255, 255, 255, 0.09)',
@@ -177,8 +162,8 @@ export default function AuthSplitLayout({ title, subtitle, children }: AuthSplit
                   >
                     <div
                       style={{
-                        width: '36px',
-                        height: '36px',
+                        width: '34px',
+                        height: '34px',
                         borderRadius: '9px',
                         backgroundColor: 'rgba(224, 138, 101, 0.14)',
                         border: '1px solid rgba(224, 138, 101, 0.28)',
@@ -189,13 +174,13 @@ export default function AuthSplitLayout({ title, subtitle, children }: AuthSplit
                         flexShrink: 0,
                       }}
                     >
-                      <Icon size={17} />
+                      <Icon size={16} />
                     </div>
                     <div>
-                      <h3 style={{ fontSize: '14px', fontWeight: '700', color: '#FFFFFF', marginBottom: '2px' }}>
+                      <h3 style={{ fontSize: '13.5px', fontWeight: '700', color: '#FFFFFF', marginBottom: '2px' }}>
                         {item.title}
                       </h3>
-                      <p style={{ fontSize: '13px', color: 'rgba(255, 255, 255, 0.65)', lineHeight: 1.5 }}>
+                      <p style={{ fontSize: '12.5px', color: 'rgba(255, 255, 255, 0.65)', lineHeight: 1.45 }}>
                         {item.description}
                       </p>
                     </div>
@@ -215,13 +200,13 @@ export default function AuthSplitLayout({ title, subtitle, children }: AuthSplit
             justifyContent: 'space-between',
             flexWrap: 'wrap',
             gap: '12px',
-            paddingTop: '24px',
+            paddingTop: '18px',
             borderTop: '1px solid rgba(255, 255, 255, 0.1)',
             fontSize: '13px',
             color: 'rgba(255, 255, 255, 0.6)',
           }}
         >
-          <span>{settings.address || 'KM4 Maka Al-Mukarama Road, Mogadishu'}</span>
+          <span>© {new Date().getFullYear()} {settings.restaurantName || 'Barwaaqo Restaurant'}</span>
           <span>
             Built by{' '}
             <a
@@ -236,8 +221,9 @@ export default function AuthSplitLayout({ title, subtitle, children }: AuthSplit
         </div>
       </aside>
 
-      {/* Right Form Canvas (Clean Full-Height Surface, No Nested Card) */}
+      {/* Right Form Canvas (Clean Full-Height Surface, No Scroll on Desktop) */}
       <main
+        className="auth-split-right"
         style={{
           display: 'flex',
           flexDirection: 'column',
@@ -251,7 +237,7 @@ export default function AuthSplitLayout({ title, subtitle, children }: AuthSplit
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            padding: '22px clamp(20px, 5vw, 48px)',
+            padding: '18px clamp(20px, 4vw, 44px)',
           }}
         >
           <Link
@@ -295,24 +281,24 @@ export default function AuthSplitLayout({ title, subtitle, children }: AuthSplit
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: '12px clamp(20px, 5vw, 48px) 48px',
+            padding: '8px clamp(20px, 4vw, 44px) 28px',
           }}
         >
-          <div style={{ width: '100%', maxWidth: '410px' }}>
-            <div style={{ marginBottom: '28px' }}>
+          <div style={{ width: '100%', maxWidth: '420px' }}>
+            <div style={{ marginBottom: '22px' }}>
               <h2
                 style={{
                   fontFamily: 'var(--font-display)',
-                  fontSize: 'clamp(26px, 3vw, 32px)',
+                  fontSize: 'clamp(24px, 2.8vw, 30px)',
                   fontWeight: '800',
                   color: 'var(--text-primary)',
                   letterSpacing: '-0.4px',
-                  marginBottom: '8px',
+                  marginBottom: '6px',
                 }}
               >
                 {title}
               </h2>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '14.5px', lineHeight: 1.55 }}>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.5 }}>
                 {subtitle}
               </p>
             </div>
@@ -332,9 +318,17 @@ export default function AuthSplitLayout({ title, subtitle, children }: AuthSplit
         @media (min-width: 960px) {
           .auth-split-grid {
             grid-template-columns: 1fr 1fr !important;
+            height: 100vh !important;
+            overflow: hidden !important;
           }
           .auth-split-left {
             display: flex !important;
+            height: 100vh !important;
+          }
+          .auth-split-right {
+            height: 100vh !important;
+            min-height: 0 !important;
+            overflow-y: auto !important;
           }
           .auth-mobile-brand {
             display: none !important;

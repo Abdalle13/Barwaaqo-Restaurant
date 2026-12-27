@@ -55,14 +55,14 @@ export default function RegisterPage() {
       {error && (
         <div
           style={{
-            padding: '12px 16px',
+            padding: '10px 14px',
             backgroundColor: 'rgba(248, 113, 113, 0.12)',
             border: '1px solid rgba(248, 113, 113, 0.3)',
             color: 'var(--danger)',
             borderRadius: '10px',
             fontSize: '13px',
             fontWeight: '600',
-            marginBottom: '20px',
+            marginBottom: '16px',
             textAlign: 'center',
           }}
         >
@@ -71,15 +71,15 @@ export default function RegisterPage() {
       )}
 
       <form onSubmit={handleSubmit}>
-        <div className="form-group" style={{ marginBottom: '16px' }}>
+        <div className="form-group" style={{ marginBottom: '13px' }}>
           <label className="form-label" style={{ color: 'var(--text-secondary)', fontSize: '13px', fontWeight: '600' }}>
             Full Name *
           </label>
           <div style={{ position: 'relative' }}>
             <User
-              size={17}
+              size={16}
               color="var(--accent)"
-              style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', opacity: 0.8 }}
+              style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', opacity: 0.8 }}
             />
             <input
               type="text"
@@ -89,84 +89,86 @@ export default function RegisterPage() {
               required
               className="form-input"
               style={{
-                paddingLeft: '48px',
+                paddingLeft: '42px',
                 backgroundColor: 'var(--bg-base)',
                 border: '1px solid var(--border)',
                 color: 'var(--text-primary)',
                 borderRadius: '10px',
-                height: '46px',
+                height: '44px',
               }}
             />
           </div>
         </div>
 
-        <div className="form-group" style={{ marginBottom: '16px' }}>
-          <label className="form-label" style={{ color: 'var(--text-secondary)', fontSize: '13px', fontWeight: '600' }}>
-            Email Address *
-          </label>
-          <div style={{ position: 'relative' }}>
-            <Mail
-              size={17}
-              color="var(--accent)"
-              style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', opacity: 0.8 }}
-            />
-            <input
-              type="email"
-              placeholder="you@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              className="form-input"
-              style={{
-                paddingLeft: '48px',
-                backgroundColor: 'var(--bg-base)',
-                border: '1px solid var(--border)',
-                color: 'var(--text-primary)',
-                borderRadius: '10px',
-                height: '46px',
-              }}
-            />
+        <div className="register-two-col" style={{ marginBottom: '13px' }}>
+          <div className="form-group" style={{ marginBottom: 0 }}>
+            <label className="form-label" style={{ color: 'var(--text-secondary)', fontSize: '13px', fontWeight: '600' }}>
+              Email Address *
+            </label>
+            <div style={{ position: 'relative' }}>
+              <Mail
+                size={16}
+                color="var(--accent)"
+                style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', opacity: 0.8 }}
+              />
+              <input
+                type="email"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="form-input"
+                style={{
+                  paddingLeft: '42px',
+                  backgroundColor: 'var(--bg-base)',
+                  border: '1px solid var(--border)',
+                  color: 'var(--text-primary)',
+                  borderRadius: '10px',
+                  height: '44px',
+                }}
+              />
+            </div>
+          </div>
+
+          <div className="form-group" style={{ marginBottom: 0 }}>
+            <label className="form-label" style={{ color: 'var(--text-secondary)', fontSize: '13px', fontWeight: '600' }}>
+              Phone Number *
+            </label>
+            <div style={{ position: 'relative' }}>
+              <Phone
+                size={16}
+                color="var(--accent)"
+                style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', opacity: 0.8 }}
+              />
+              <input
+                type="text"
+                placeholder="+252 61 000 0000"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                required
+                className="form-input"
+                style={{
+                  paddingLeft: '42px',
+                  backgroundColor: 'var(--bg-base)',
+                  border: '1px solid var(--border)',
+                  color: 'var(--text-primary)',
+                  borderRadius: '10px',
+                  height: '44px',
+                }}
+              />
+            </div>
           </div>
         </div>
 
-        <div className="form-group" style={{ marginBottom: '16px' }}>
-          <label className="form-label" style={{ color: 'var(--text-secondary)', fontSize: '13px', fontWeight: '600' }}>
-            Phone Number *
-          </label>
-          <div style={{ position: 'relative' }}>
-            <Phone
-              size={17}
-              color="var(--accent)"
-              style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', opacity: 0.8 }}
-            />
-            <input
-              type="text"
-              placeholder="+252 61 000 0000"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              required
-              className="form-input"
-              style={{
-                paddingLeft: '48px',
-                backgroundColor: 'var(--bg-base)',
-                border: '1px solid var(--border)',
-                color: 'var(--text-primary)',
-                borderRadius: '10px',
-                height: '46px',
-              }}
-            />
-          </div>
-        </div>
-
-        <div className="form-group" style={{ marginBottom: '16px' }}>
+        <div className="form-group" style={{ marginBottom: '13px' }}>
           <label className="form-label" style={{ color: 'var(--text-secondary)', fontSize: '13px', fontWeight: '600' }}>
             Default Delivery Address
           </label>
           <div style={{ position: 'relative' }}>
             <MapPin
-              size={17}
+              size={16}
               color="var(--accent)"
-              style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', opacity: 0.8 }}
+              style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', opacity: 0.8 }}
             />
             <input
               type="text"
@@ -175,26 +177,26 @@ export default function RegisterPage() {
               onChange={(e) => setAddress(e.target.value)}
               className="form-input"
               style={{
-                paddingLeft: '48px',
+                paddingLeft: '42px',
                 backgroundColor: 'var(--bg-base)',
                 border: '1px solid var(--border)',
                 color: 'var(--text-primary)',
                 borderRadius: '10px',
-                height: '46px',
+                height: '44px',
               }}
             />
           </div>
         </div>
 
-        <div className="form-group" style={{ marginBottom: '22px' }}>
+        <div className="form-group" style={{ marginBottom: '18px' }}>
           <label className="form-label" style={{ color: 'var(--text-secondary)', fontSize: '13px', fontWeight: '600' }}>
             Password * (Minimum 6 characters)
           </label>
           <div style={{ position: 'relative' }}>
             <Lock
-              size={17}
+              size={16}
               color="var(--accent)"
-              style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', opacity: 0.8 }}
+              style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', opacity: 0.8 }}
             />
             <input
               type={showPassword ? 'text' : 'password'}
@@ -205,13 +207,13 @@ export default function RegisterPage() {
               minLength={6}
               className="form-input"
               style={{
-                paddingLeft: '48px',
-                paddingRight: '48px',
+                paddingLeft: '42px',
+                paddingRight: '42px',
                 backgroundColor: 'var(--bg-base)',
                 border: '1px solid var(--border)',
                 color: 'var(--text-primary)',
                 borderRadius: '10px',
-                height: '46px',
+                height: '44px',
               }}
             />
             <button
@@ -220,7 +222,7 @@ export default function RegisterPage() {
               aria-label={showPassword ? 'Hide password' : 'Show password'}
               style={{
                 position: 'absolute',
-                right: '16px',
+                right: '14px',
                 top: '50%',
                 transform: 'translateY(-50%)',
                 background: 'none',
@@ -233,7 +235,7 @@ export default function RegisterPage() {
                 padding: 0,
               }}
             >
-              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
             </button>
           </div>
         </div>
@@ -243,7 +245,7 @@ export default function RegisterPage() {
           disabled={isLoading}
           style={{
             width: '100%',
-            height: '48px',
+            height: '46px',
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
@@ -264,8 +266,8 @@ export default function RegisterPage() {
       <div
         style={{
           textAlign: 'center',
-          marginTop: '24px',
-          paddingTop: '20px',
+          marginTop: '18px',
+          paddingTop: '16px',
           borderTop: '1px solid var(--border)',
           fontSize: '14px',
           color: 'var(--text-secondary)',
@@ -276,6 +278,19 @@ export default function RegisterPage() {
           Sign In
         </Link>
       </div>
+
+      <style>{`
+        .register-two-col {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 13px;
+        }
+        @media (min-width: 520px) {
+          .register-two-col {
+            grid-template-columns: 1fr 1fr;
+          }
+        }
+      `}</style>
     </AuthSplitLayout>
   );
 }
