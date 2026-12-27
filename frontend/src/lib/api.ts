@@ -1,18 +1,31 @@
 import axios from 'axios';
 
-const PRODUCTION_BACKEND = 'https://barwaaqo-restaurant.vercel.app';
+function resolveApiBaseUrl(): string {
+  // Always use same-origin /api proxy in deployed browsers so different ISPs/networks
+  // never get blocked or slowed down by direct cross-origin requests to *.vercel.app.
+  if (typeof window !== 'undefined') {
+    const host = window.location.hostname;
+    const isLocal = host === 'localhost' || host === '127.0.0.1';
+    if (!isLocal) {
+      return '/api';
+    }
+  }
 
-let rawUrl = (
-  process.env.NEXT_PUBLIC_API_URL || PRODUCTION_BACKEND + '/api'
-).trim().replace(/\/+$/, '');
+  let rawUrl = (process.env.NEXT_PUBLIC_API_URL || '/api')
+    .trim()
+    .replace(/\/+$/, '');
 
-if (!rawUrl.endsWith('/api')) {
-  rawUrl += '/api';
+  if (rawUrl !== '/api' && !rawUrl.endsWith('/api')) {
+    rawUrl += '/api';
+  }
+  return rawUrl;
 }
-const API_BASE_URL = rawUrl;
+
+const API_BASE_URL = resolveApiBaseUrl();
 
 const api = axios.create({
   baseURL: API_BASE_URL,
+  timeout: 20000,
   headers: {
     'Content-Type': 'application/json',
   },

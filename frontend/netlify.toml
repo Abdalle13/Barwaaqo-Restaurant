@@ -5,5 +5,17 @@
 [build.environment]
   NODE_VERSION = "20"
 
+[[redirects]]
+  from   = "/api/*"
+  to     = "https://barwaaqo-restaurant.vercel.app/api/:splat"
+  status = 200
+  force  = true
+
+[[redirects]]
+  from   = "/uploads/*"
+  to     = "https://barwaaqo-restaurant.vercel.app/uploads/:splat"
+  status = 200
+  force  = true
+
 [[plugins]]
   package = "@netlify/plugin-nextjs"
