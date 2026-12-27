@@ -189,6 +189,17 @@ exports.updateProfile = async (req, res) => {
     user.district = req.body.district !== undefined ? req.body.district : user.district;
     user.landmark = req.body.landmark !== undefined ? req.body.landmark : user.landmark;
 
+    if (req.body.email) {
+      const nextEmail = String(req.body.email).trim().toLowerCase();
+      if (nextEmail !== user.email) {
+        const existing = await User.findOne({ email: nextEmail, _id: { $ne: user._id } });
+        if (existing) {
+          return res.status(400).json({ success: false, message: 'This email is already in use' });
+        }
+        user.email = nextEmail;
+      }
+    }
+
     const updatedUser = await user.save();
 
     res.json({

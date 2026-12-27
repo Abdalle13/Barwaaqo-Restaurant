@@ -3,13 +3,24 @@
 import React, { useState, useEffect } from 'react';
 import api from '@/lib/api';
 import { Settings as SettingsType } from '@/types';
-import { Settings, Save, Globe, Phone, Clock, DollarSign, ToggleLeft, ToggleRight } from 'lucide-react';
+import { Settings, Save, Globe, Phone, Clock, DollarSign, ToggleLeft, ToggleRight, ShieldCheck, Lock, Mail } from 'lucide-react';
 import { useSettings } from '@/context/SettingsContext';
+import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/components/ui/Toast';
 
 export default function AdminSettingsPage() {
   const { refreshSettings } = useSettings();
+  const { user, updateUser } = useAuth();
   const { showToast, ToastComponent } = useToast();
+
+  const [accountEmail, setAccountEmail] = useState(user?.email || '');
+  const [savingEmail, setSavingEmail] = useState(false);
+  const [pwForm, setPwForm] = useState({ currentPassword: '', newPassword: '', confirmPassword: '' });
+  const [savingPw, setSavingPw] = useState(false);
+
+  useEffect(() => {
+    if (user?.email) setAccountEmail(user.email);
+  }, [user?.email]);
 
   const [settings, setSettings] = useState<SettingsType>({
     restaurantName: 'Barwaaqo Restaurant',
@@ -51,6 +62,50 @@ export default function AdminSettingsPage() {
       showToast(err instanceof Error ? err.message : 'Failed to save settings', 'error');
     } finally {
       setIsSaving(false);
+    }
+  };
+
+  const handleUpdateEmail = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!accountEmail.trim()) return;
+    setSavingEmail(true);
+    try {
+      const res = await api.put('/auth/profile', { email: accountEmail.trim().toLowerCase() });
+      if (res.data.success) {
+        updateUser({ email: res.data.data.email });
+        showToast('Account email updated!', 'success');
+      }
+    } catch (err: any) {
+      showToast(err.response?.data?.message || 'Failed to update email', 'error');
+    } finally {
+      setSavingEmail(false);
+    }
+  };
+
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (pwForm.newPassword.length < 6) {
+      showToast('New password must be at least 6 characters', 'error');
+      return;
+    }
+    if (pwForm.newPassword !== pwForm.confirmPassword) {
+      showToast('New passwords do not match', 'error');
+      return;
+    }
+    setSavingPw(true);
+    try {
+      const res = await api.put('/auth/change-password', {
+        currentPassword: pwForm.currentPassword,
+        newPassword: pwForm.newPassword,
+      });
+      if (res.data.success) {
+        setPwForm({ currentPassword: '', newPassword: '', confirmPassword: '' });
+        showToast('Password updated successfully!', 'success');
+      }
+    } catch (err: any) {
+      showToast(err.response?.data?.message || 'Failed to update password', 'error');
+    } finally {
+      setSavingPw(false);
     }
   };
 
@@ -223,6 +278,103 @@ export default function AdminSettingsPage() {
           </button>
         </div>
       </form>
+
+      {/* Account & Security (Change Email & Password) */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginTop: '8px' }}>
+        {sectionCard('Account Email', <Mail size={16} color="var(--accent)" />, (
+          <form onSubmit={handleUpdateEmail} style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'flex-end' }}>
+            <div style={{ flex: '1 1 260px' }}>
+              <label style={{ display: 'block', fontSize: '12px', fontWeight: '600', color: 'var(--text-secondary)', marginBottom: '6px' }}>
+                Admin Login Email
+              </label>
+              <input
+                type="email"
+                required
+                value={accountEmail}
+                onChange={(e) => setAccountEmail(e.target.value)}
+                style={inputStyle}
+                placeholder="admin@example.com"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={savingEmail}
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: '8px',
+                padding: '11px 22px', borderRadius: '10px', backgroundColor: 'var(--accent)',
+                color: 'var(--bg-deep)', fontWeight: '700', fontSize: '14px', border: 'none',
+                cursor: savingEmail ? 'not-allowed' : 'pointer', opacity: savingEmail ? 0.7 : 1,
+              }}
+            >
+              <Save size={16} />
+              {savingEmail ? 'Updating...' : 'Update Email'}
+            </button>
+          </form>
+        ))}
+
+        {sectionCard('Change Password', <Lock size={16} color="var(--accent)" />, (
+          <form onSubmit={handleChangePassword} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
+              <div>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: '600', color: 'var(--text-secondary)', marginBottom: '6px' }}>
+                  Current Password
+                </label>
+                <input
+                  type="password"
+                  required
+                  value={pwForm.currentPassword}
+                  onChange={(e) => setPwForm({ ...pwForm, currentPassword: e.target.value })}
+                  style={inputStyle}
+                  placeholder="••••••••"
+                />
+              </div>
+              <div>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: '600', color: 'var(--text-secondary)', marginBottom: '6px' }}>
+                  New Password
+                </label>
+                <input
+                  type="password"
+                  required
+                  minLength={6}
+                  value={pwForm.newPassword}
+                  onChange={(e) => setPwForm({ ...pwForm, newPassword: e.target.value })}
+                  style={inputStyle}
+                  placeholder="Minimum 6 characters"
+                />
+              </div>
+              <div>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: '600', color: 'var(--text-secondary)', marginBottom: '6px' }}>
+                  Confirm New Password
+                </label>
+                <input
+                  type="password"
+                  required
+                  minLength={6}
+                  value={pwForm.confirmPassword}
+                  onChange={(e) => setPwForm({ ...pwForm, confirmPassword: e.target.value })}
+                  style={inputStyle}
+                  placeholder="Re-enter new password"
+                />
+              </div>
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+              <button
+                type="submit"
+                disabled={savingPw}
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: '8px',
+                  padding: '11px 22px', borderRadius: '10px', backgroundColor: 'var(--accent)',
+                  color: 'var(--bg-deep)', fontWeight: '700', fontSize: '14px', border: 'none',
+                  cursor: savingPw ? 'not-allowed' : 'pointer', opacity: savingPw ? 0.7 : 1,
+                }}
+              >
+                <ShieldCheck size={16} />
+                {savingPw ? 'Updating...' : 'Update Password'}
+              </button>
+            </div>
+          </form>
+        ))}
+      </div>
 
       {ToastComponent}
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
