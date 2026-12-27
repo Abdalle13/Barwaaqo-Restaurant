@@ -168,7 +168,7 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
-      {/* KPI Cards Row — 5 Cohesive Cards (Unified Brand Styling, Real Data) */}
+      {/* KPI Cards Row — 5 Clickable Cohesive Cards */}
       <div
         style={{
           display: 'grid',
@@ -176,210 +176,102 @@ export default function AdminDashboardPage() {
           gap: '12px',
         }}
       >
-        {/* Card 1: Gross Revenue */}
-        <div
-          style={{
-            backgroundColor: 'var(--bg-surface)',
-            borderRadius: '12px',
-            border: '1px solid var(--border)',
-            padding: '18px 20px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}
-        >
-          <div>
-            <span style={{ fontSize: '11.5px', fontWeight: '700', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.6px' }}>
-              Gross Revenue
-            </span>
-            <h2 style={{ fontSize: '24px', fontWeight: '800', color: 'var(--text-primary)', marginTop: '4px', letterSpacing: '-0.3px' }}>
-              ${stats?.totalSales !== undefined ? stats.totalSales.toFixed(2) : '0.00'}
-            </h2>
-            <span style={{ fontSize: '11.5px', color: 'var(--text-muted)', display: 'block', marginTop: '2px' }}>
-              Completed settlements
-            </span>
-          </div>
-          <div
+        {[
+          {
+            label: 'Gross Revenue',
+            value: `$${stats?.totalSales !== undefined ? stats.totalSales.toFixed(2) : '0.00'}`,
+            sub: 'Completed settlements',
+            href: '/admin/reports',
+            color: '#10B981',
+            bg: 'rgba(16, 185, 129, 0.12)',
+            border: 'rgba(16, 185, 129, 0.28)',
+            Icon: DollarSign,
+          },
+          {
+            label: 'Active Orders',
+            value: stats?.activeOrders ?? 0,
+            sub: 'In kitchen & delivery',
+            href: '/admin/orders',
+            color: '#F59E0B',
+            bg: 'rgba(245, 158, 11, 0.12)',
+            border: 'rgba(245, 158, 11, 0.28)',
+            Icon: ShoppingBag,
+          },
+          {
+            label: 'Active Dishes',
+            value: stats?.totalItems ?? 0,
+            sub: 'Live on customer menu',
+            href: '/admin/menu',
+            color: '#6366F1',
+            bg: 'rgba(99, 102, 241, 0.12)',
+            border: 'rgba(99, 102, 241, 0.28)',
+            Icon: Utensils,
+          },
+          {
+            label: 'Total Customers',
+            value: stats?.totalCustomers ?? 0,
+            sub: 'Registered diners',
+            href: '/admin/users',
+            color: '#2563EB',
+            bg: 'rgba(37, 99, 235, 0.12)',
+            border: 'rgba(37, 99, 235, 0.28)',
+            Icon: Users,
+          },
+          {
+            label: 'Completed Orders',
+            value: stats?.completedOrders ?? 0,
+            sub: 'Fulfilled orders',
+            href: '/admin/orders',
+            color: '#0D9488',
+            bg: 'rgba(13, 148, 136, 0.12)',
+            border: 'rgba(13, 148, 136, 0.28)',
+            Icon: CheckCircle2,
+          },
+        ].map(({ label, value, sub, href, color, bg, border, Icon }) => (
+          <Link
+            key={label}
+            href={href}
             style={{
-              width: '42px',
-              height: '42px',
-              borderRadius: '10px',
-              backgroundColor: 'rgba(16, 185, 129, 0.12)',
-              border: '1px solid rgba(16, 185, 129, 0.28)',
-              color: '#10B981',
+              backgroundColor: 'var(--bg-surface)',
+              borderRadius: '12px',
+              border: '1px solid var(--border)',
+              padding: '18px 20px',
               display: 'flex',
+              justifyContent: 'space-between',
               alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0,
+              textDecoration: 'none',
+              transition: 'border-color 0.2s, transform 0.2s',
             }}
           >
-            <DollarSign size={20} />
-          </div>
-        </div>
-
-        {/* Card 2: Active Orders */}
-        <div
-          style={{
-            backgroundColor: 'var(--bg-surface)',
-            borderRadius: '12px',
-            border: '1px solid var(--border)',
-            padding: '18px 20px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}
-        >
-          <div>
-            <span style={{ fontSize: '11.5px', fontWeight: '700', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.6px' }}>
-              Active Orders
-            </span>
-            <h2 style={{ fontSize: '24px', fontWeight: '800', color: 'var(--text-primary)', marginTop: '4px', letterSpacing: '-0.3px' }}>
-              {stats?.activeOrders ?? 0}
-            </h2>
-            <span style={{ fontSize: '11.5px', color: 'var(--text-muted)', display: 'block', marginTop: '2px' }}>
-              In kitchen & delivery
-            </span>
-          </div>
-          <div
-            style={{
-              width: '42px',
-              height: '42px',
-              borderRadius: '10px',
-              backgroundColor: 'rgba(245, 158, 11, 0.12)',
-              border: '1px solid rgba(245, 158, 11, 0.28)',
-              color: '#F59E0B',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0,
-            }}
-          >
-            <ShoppingBag size={20} />
-          </div>
-        </div>
-
-        {/* Card 3: Active Dishes */}
-        <div
-          style={{
-            backgroundColor: 'var(--bg-surface)',
-            borderRadius: '12px',
-            border: '1px solid var(--border)',
-            padding: '18px 20px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}
-        >
-          <div>
-            <span style={{ fontSize: '11.5px', fontWeight: '700', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.6px' }}>
-              Active Dishes
-            </span>
-            <h2 style={{ fontSize: '24px', fontWeight: '800', color: 'var(--text-primary)', marginTop: '4px', letterSpacing: '-0.3px' }}>
-              {stats?.totalItems ?? 0}
-            </h2>
-            <span style={{ fontSize: '11.5px', color: 'var(--text-muted)', display: 'block', marginTop: '2px' }}>
-              Live on customer menu
-            </span>
-          </div>
-          <div
-            style={{
-              width: '42px',
-              height: '42px',
-              borderRadius: '10px',
-              backgroundColor: 'rgba(99, 102, 241, 0.12)',
-              border: '1px solid rgba(99, 102, 241, 0.28)',
-              color: '#6366F1',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0,
-            }}
-          >
-            <Utensils size={20} />
-          </div>
-        </div>
-
-        {/* Card 4: Registered Customers */}
-        <div
-          style={{
-            backgroundColor: 'var(--bg-surface)',
-            borderRadius: '12px',
-            border: '1px solid var(--border)',
-            padding: '18px 20px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}
-        >
-          <div>
-            <span style={{ fontSize: '11.5px', fontWeight: '700', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.6px' }}>
-              Total Customers
-            </span>
-            <h2 style={{ fontSize: '24px', fontWeight: '800', color: 'var(--text-primary)', marginTop: '4px', letterSpacing: '-0.3px' }}>
-              {stats?.totalCustomers ?? 0}
-            </h2>
-            <span style={{ fontSize: '11.5px', color: 'var(--text-muted)', display: 'block', marginTop: '2px' }}>
-              Registered diners
-            </span>
-          </div>
-          <div
-            style={{
-              width: '42px',
-              height: '42px',
-              borderRadius: '10px',
-              backgroundColor: 'rgba(37, 99, 235, 0.12)',
-              border: '1px solid rgba(37, 99, 235, 0.28)',
-              color: '#2563EB',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0,
-            }}
-          >
-            <Users size={20} />
-          </div>
-        </div>
-
-        {/* Card 5: Completed Orders */}
-        <div
-          style={{
-            backgroundColor: 'var(--bg-surface)',
-            borderRadius: '12px',
-            border: '1px solid var(--border)',
-            padding: '18px 20px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}
-        >
-          <div>
-            <span style={{ fontSize: '11.5px', fontWeight: '700', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.6px' }}>
-              Completed Orders
-            </span>
-            <h2 style={{ fontSize: '24px', fontWeight: '800', color: 'var(--text-primary)', marginTop: '4px', letterSpacing: '-0.3px' }}>
-              {stats?.completedOrders ?? 0}
-            </h2>
-            <span style={{ fontSize: '11.5px', color: 'var(--text-muted)', display: 'block', marginTop: '2px' }}>
-              Fulfilled orders
-            </span>
-          </div>
-          <div
-            style={{
-              width: '42px',
-              height: '42px',
-              borderRadius: '10px',
-              backgroundColor: 'rgba(13, 148, 136, 0.12)',
-              border: '1px solid rgba(13, 148, 136, 0.28)',
-              color: '#0D9488',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0,
-            }}
-          >
-            <CheckCircle2 size={20} />
-          </div>
-        </div>
+            <div>
+              <span style={{ fontSize: '11.5px', fontWeight: '700', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.6px' }}>
+                {label}
+              </span>
+              <h2 style={{ fontSize: '24px', fontWeight: '800', color: 'var(--text-primary)', marginTop: '4px', letterSpacing: '-0.3px' }}>
+                {value}
+              </h2>
+              <span style={{ fontSize: '11.5px', color: 'var(--text-muted)', display: 'block', marginTop: '2px' }}>
+                {sub}
+              </span>
+            </div>
+            <div
+              style={{
+                width: '42px',
+                height: '42px',
+                borderRadius: '10px',
+                backgroundColor: bg,
+                border: `1px solid ${border}`,
+                color,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+              }}
+            >
+              <Icon size={20} />
+            </div>
+          </Link>
+        ))}
       </div>
 
       {/* Main Charts Section — 2 Columns (Real Revenue Trend + Order Distribution Donut) */}
